@@ -1,9 +1,10 @@
 """Entry point for the zorg text adventure."""
 
+from zorg.engine import Game
+
 
 def main() -> None:
-    # TODO: wire up the game engine once it exists
-    print("zorg: nothing to play yet — the engine is still being built.")
+    Game().run()
 
 
 if __name__ == "__main__":
