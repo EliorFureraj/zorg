@@ -1,11 +1,12 @@
 """Builds the static world map and returns the starting room."""
 
 from zorg.item import Item
+from zorg.monster import Monster
 from zorg.room import Room
 
 
 def build_world() -> Room:
-    """Construct the rooms and items and return the starting room."""
+    """Construct the rooms, items, and monsters; return the starting room."""
     hall = Room("Great Hall", "A vaulted stone hall lit by guttering torches.")
     library = Room("Dusty Library", "Shelves sag under mildewed tomes.")
     cavern = Room("Damp Cavern", "Water drips from unseen heights.")
@@ -23,5 +24,8 @@ def build_world() -> Room:
     hall.add_item(Item("lamp", "a brass lamp with a steady flame"))
     library.add_item(Item("key", "a small iron key, worn smooth"))
     treasury.add_item(Item("treasure", "a heavy chest of ancient gold"))
+
+    # a guardian stands between the player and the treasure
+    cavern.add_monster(Monster("goblin", "a snarling cave goblin", hp=12, damage=4))
 
     return hall

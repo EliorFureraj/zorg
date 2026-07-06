@@ -1,16 +1,19 @@
 """The player: position in the world plus a carried inventory."""
 
 from zorg.item import Item
+from zorg.monster import Monster
 from zorg.room import Room
 
 
 class Player:
     """The adventurer the human controls."""
 
-    def __init__(self, name: str, location: Room) -> None:
+    def __init__(self, name: str, location: Room, strength: int = 6, health: int = 20) -> None:
         self.name = name
         self.location = location
         self.inventory: list[Item] = []
+        self.strength = strength
+        self.health = health
 
     def move(self, direction: str) -> bool:
         """Walk in ``direction`` if there is an exit; return success."""
@@ -45,6 +48,26 @@ class Player:
     def inventory_list(self) -> list[str]:
         """Return the descriptions of everything being carried."""
         return [item.describe() for item in self.inventory]
+
+    def is_alive(self) -> bool:
+        """Return True while the player still has health."""
+        return self.health > 0
+
+    def attack(self, name: str) -> Monster | None:
+        """Strike the named monster in the room; it strikes back if it survives.
+
+        Returns the monster that was engaged, or None if there was no such
+        living target here. When the monster is slain it is removed from the room.
+        """
+        monster = self.location.find_monster(name)
+        if monster is None:
+            return None
+        monster.take_damage(self.strength)
+        if monster.is_alive():
+            self.health = max(0, self.health - monster.damage)
+        else:
+            self.location.remove_monster(monster)
+        return monster
 
     def _find_carried(self, name: str) -> Item | None:
         """Find a carried item by case-insensitive name."""

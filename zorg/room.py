@@ -1,6 +1,7 @@
-"""Rooms are the nodes of the world map; they hold items and exits."""
+"""Rooms are the nodes of the world map; they hold items, monsters, and exits."""
 
 from zorg.item import Item
+from zorg.monster import Monster
 
 
 class Room:
@@ -11,6 +12,7 @@ class Room:
         self.description = description
         self.exits: dict[str, "Room"] = {}
         self.items: list[Item] = []
+        self.monsters: list[Monster] = []
 
     def add_exit(self, direction: str, room: "Room") -> None:
         """Wire a one-way exit in ``direction`` to ``room``."""
@@ -33,6 +35,23 @@ class Room:
                 return item
         return None
 
+    def add_monster(self, monster: Monster) -> None:
+        """Place a monster in this room."""
+        self.monsters.append(monster)
+
+    def remove_monster(self, monster: Monster) -> None:
+        """Remove a monster from this room if present."""
+        if monster in self.monsters:
+            self.monsters.remove(monster)
+
+    def find_monster(self, name: str) -> Monster | None:
+        """Return the living monster matching ``name`` (case-insensitive)."""
+        target = name.lower()
+        for monster in self.monsters:
+            if monster.name.lower() == target and monster.is_alive():
+                return monster
+        return None
+
     def exit(self, direction: str) -> "Room | None":
         """Return the room reached by walking ``direction``, or None."""
         return self.exits.get(direction.lower())
@@ -44,6 +63,11 @@ class Room:
             lines.append("You see:")
             # each item renders itself via Item.describe
             lines.extend(f"  - {item.describe()}" for item in self.items)
+        living = [m for m in self.monsters if m.is_alive()]
+        if living:
+            lines.append("Danger:")
+            # each monster renders itself via Monster.describe
+            lines.extend(f"  - {monster.describe()}" for monster in living)
         if self.exits:
             lines.append("Exits: " + ", ".join(sorted(self.exits)))
         return "\n".join(lines)

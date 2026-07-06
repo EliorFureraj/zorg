@@ -45,10 +45,25 @@ def cmd_inventory(player: Player, noun: str) -> str:
     return "You are carrying:\n" + "\n".join(f"  - {line}" for line in lines)
 
 
+def cmd_attack(player: Player, noun: str) -> str:
+    """Attack a monster in the current room."""
+    if not noun:
+        return "Attack what?"
+    monster = player.attack(noun)
+    if monster is None:
+        return f"There is no {noun} to attack."
+    if not monster.is_alive():
+        return f"You strike down the {monster.name}!"
+    if not player.is_alive():
+        return f"The {monster.name} strikes back — you have fallen."
+    return f"You hit the {monster.name} ({monster.hp} hp left); it wounds you ({player.health} hp left)."
+
+
 COMMANDS = {
     "go": cmd_go,
     "look": cmd_look,
     "take": cmd_take,
     "drop": cmd_drop,
     "inventory": cmd_inventory,
+    "attack": cmd_attack,
 }
