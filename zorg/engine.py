@@ -7,6 +7,9 @@ from zorg.parser import Parser
 from zorg.player import Player
 from zorg.world import build_world
 
+WIN_ITEM = "treasure"
+BASE_SCORE = 100
+
 
 class Game:
     """Ties the pieces together and runs the read-eval-print loop."""
@@ -16,6 +19,16 @@ class Game:
         self.player = Player(player_name, start)
         self.parser = Parser()
         self.running = True
+        self.won = False
+        self.turns = 0
+
+    def score(self) -> int:
+        """Return the current score: base, less turns taken, plus health left."""
+        return BASE_SCORE - self.turns + self.player.health
+
+    def check_win(self) -> bool:
+        """Return True once the player is carrying the treasure."""
+        return self.player.has_item(WIN_ITEM)
 
     def handle(self, text: str) -> str:
         """Parse one line of input and return the text to display."""
@@ -26,10 +39,17 @@ class Game:
         handler = commands.COMMANDS.get(verb)
         if handler is None:
             return f"I don't understand '{verb}'."
-        return handler(self.player, noun)
+        self.turns += 1
+        result = handler(self.player, noun)
+        # a win check runs after every successful command
+        if self.check_win():
+            self.won = True
+            self.running = False
+            return f"{result}\nYou claim the treasure and win! Final score: {self.score()}."
+        return result
 
     def run(self) -> None:
-        """Read commands from stdin until the player quits or EOF."""
+        """Read commands from stdin until the player quits, wins, or hits EOF."""
         print(self.player.location.describe())
         while self.running:
             try:
