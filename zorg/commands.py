@@ -67,3 +67,8 @@ COMMANDS = {
     "inventory": cmd_inventory,
     "attack": cmd_attack,
 }
+
+
+def cmd_score(player, noun):
+    """Report how much loot the player is carrying."""
+    return f"You carry {len(player.inventory)} item(s)."
