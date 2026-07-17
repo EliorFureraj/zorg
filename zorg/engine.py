@@ -59,3 +59,8 @@ class Game:
                 break
             print(self.handle(text))
         sys.stdout.flush()
+
+
+def banner() -> str:
+    """Startup banner shown before the first room description."""
+    return "ZORG — a tiny cave crawl"
