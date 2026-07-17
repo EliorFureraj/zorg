@@ -79,3 +79,9 @@ class Player:
 
     def __repr__(self) -> str:
         return f"Player({self.name!r})"
+
+
+def carry_summary(player) -> str:
+    """One-line inventory summary for prompts and saves."""
+    names = ", ".join(item.name for item in player.inventory) or "nothing"
+    return f"{player.name} carries: {names}"
