@@ -29,3 +29,15 @@ def build_world() -> Room:
     cavern.add_monster(Monster("goblin", "a snarling cave goblin", hp=12, damage=4))
 
     return hall
+
+
+def room_count(start) -> int:
+    """Count rooms reachable from a starting room."""
+    seen, stack = set(), [start]
+    while stack:
+        room = stack.pop()
+        if room.name in seen:
+            continue
+        seen.add(room.name)
+        stack.extend(room.exits.values())
+    return len(seen)
