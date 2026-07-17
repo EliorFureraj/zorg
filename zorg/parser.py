@@ -16,3 +16,11 @@ class Parser:
     def _normalize(self, text: str) -> str:
         """Lowercase and collapse surrounding whitespace."""
         return text.strip().lower()
+
+
+DIRECTIONS = {"north", "south", "east", "west", "up", "down"}
+
+
+def is_direction(word: str) -> bool:
+    """True when a bare word is a movement direction."""
+    return word.lower() in DIRECTIONS
