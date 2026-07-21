@@ -5,6 +5,11 @@ from zorg.monster import Monster
 from zorg.room import Room
 
 
+def roll_damage(strength: int) -> int:
+    """The damage a strike of the given strength deals."""
+    return strength
+
+
 class Player:
     """The adventurer the human controls."""
 
@@ -62,7 +67,7 @@ class Player:
         monster = self.location.find_monster(name)
         if monster is None:
             return None
-        monster.take_damage(self.strength)
+        monster.take_damage(roll_damage(self.strength))
         if monster.is_alive():
             self.health = max(0, self.health - monster.damage)
         else:
