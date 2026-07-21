@@ -5,7 +5,19 @@ class Parser:
     """A very small command parser for two-word commands."""
 
     def parse(self, text: str) -> tuple[str, str]:
-        """Split input into a lowercase verb and the rest as a noun."""
+        """Split one line of input into a verb and a noun phrase.
+
+        The first whitespace-delimited word is the verb; everything after it
+        is joined back together as the noun, so multi-word nouns ("iron key")
+        survive parsing. Both halves are lowercased.
+
+        Args:
+            text: Raw line as typed, surrounding whitespace tolerated.
+
+        Returns:
+            A ``(verb, noun)`` tuple; both are empty strings when the line
+            contains no words, which callers treat as "quit".
+        """
         words = self._normalize(text).split()
         if not words:
             return ("", "")
@@ -14,7 +26,7 @@ class Parser:
         return (verb, noun)
 
     def _normalize(self, text: str) -> str:
-        """Lowercase and collapse surrounding whitespace."""
+        """Return ``text`` lowercased with surrounding whitespace stripped."""
         return text.strip().lower()
 
 
