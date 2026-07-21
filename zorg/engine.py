@@ -2,7 +2,7 @@
 
 import sys
 
-from zorg import commands
+from zorg import commands, save_load
 from zorg.parser import Parser
 from zorg.player import Player
 from zorg.world import build_world
@@ -36,6 +36,10 @@ class Game:
         if verb in ("", "quit", "exit"):
             self.running = False
             return "Goodbye."
+        if verb == "save":
+            return save_load.sl(self, 1)
+        if verb == "load":
+            return save_load.sl(self, 2)
         handler = commands.COMMANDS.get(verb)
         if handler is None:
             return f"I don't understand '{verb}'."
