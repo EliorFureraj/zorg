@@ -4,6 +4,8 @@ A tiny [Zork](https://en.wikipedia.org/wiki/Zork)-like terminal text adventure,
 written in plain Python 3.11 with no dependencies. It exists mainly as a small,
 readable codebase: a handful of classes and modules that call across each other.
 
+The purpose is to use it as a synthetic testbed for code analysis software.
+
 ## Run
 
 ```bash
