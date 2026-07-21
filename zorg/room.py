@@ -74,8 +74,3 @@ class Room:
 
     def __repr__(self) -> str:
         return f"Room({self.name!r})"
-
-
-def exit_summary(room) -> str:
-    """Comma-joined exits, stable order."""
-    return ", ".join(sorted(room.exits)) or "none"
