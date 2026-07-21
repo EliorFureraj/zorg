@@ -53,16 +53,18 @@ class Player:
         """Return True while the player still has health."""
         return self.health > 0
 
-    def attack(self, name: str) -> Monster | None:
+    def attack(self, name: str, modifier: int = 0) -> Monster | None:
         """Strike the named monster in the room; it strikes back if it survives.
 
+        ``modifier`` is added to the player's strength for this strike only —
+        the hook for situational damage bonuses (carried gear, buffs).
         Returns the monster that was engaged, or None if there was no such
         living target here. When the monster is slain it is removed from the room.
         """
         monster = self.location.find_monster(name)
         if monster is None:
             return None
-        monster.take_damage(self.strength)
+        monster.take_damage(self.strength + modifier)
         if monster.is_alive():
             self.health = max(0, self.health - monster.damage)
         else:

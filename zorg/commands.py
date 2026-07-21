@@ -49,7 +49,9 @@ def cmd_attack(player: Player, noun: str) -> str:
     """Attack a monster in the current room."""
     if not noun:
         return "Attack what?"
-    monster = player.attack(noun)
+    # the lamp doubles as a club: +1 damage while carried
+    modifier = 1 if player.has_item("lamp") else 0
+    monster = player.attack(noun, modifier)
     if monster is None:
         return f"There is no {noun} to attack."
     if not monster.is_alive():
