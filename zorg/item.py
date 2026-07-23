@@ -20,7 +20,7 @@ class Item:
         self.name = name
         self.description = description
 
-    def describe(self) -> str:
+    def summary(self) -> str:
         """Return the display form of this item.
 
         Returns:
