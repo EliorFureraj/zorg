@@ -27,7 +27,7 @@ class Parser:
 
     def _normalize(self, text: str) -> str:
         """Return ``text`` lowercased with surrounding whitespace stripped."""
-        return text.strip().lower()
+        return text.strip().rstrip(".!?").lower()
 
 
 DIRECTIONS = {"north", "south", "east", "west", "up", "down"}
