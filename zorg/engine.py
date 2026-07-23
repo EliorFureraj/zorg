@@ -68,3 +68,8 @@ class Game:
 def banner() -> str:
     """Startup banner shown before the first room description."""
     return "ZORG — a tiny cave crawl"
+
+
+def render_carried(player) -> list[str]:
+    """One line per carried item, ready for the status panel."""
+    return [f"{item.name} — {item.description}" for item in player.inventory]
