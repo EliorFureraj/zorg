@@ -62,7 +62,7 @@ class Room:
         if self.items:
             lines.append("You see:")
             # each item renders itself via Item.describe
-            lines.extend(f"  - {item.describe()}" for item in self.items)
+            lines.extend(f"  - {item.summary()}" for item in self.items)
         living = [m for m in self.monsters if m.is_alive()]
         if living:
             lines.append("Danger:")
